@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rbac.mapper.UserMapper">
+
+    <select id="selectPermsByUserId" parameterType="java.lang.Long" resultType="java.lang.String">
+        SELECT m.perms  <!-- 你的权限字段在sys_menu里，字段名如果不是perms，改成你实际的字段名 -->
+        FROM sys_user u
+        LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+        LEFT JOIN sys_role_menu rm ON ur.role_id = rm.role_id  <!-- 替换成你的sys_role_menu -->
+        LEFT JOIN sys_menu m ON rm.menu_id = m.id  <!-- 替换成你的sys_menu -->
+        WHERE u.id = #{userId} AND m.perms IS NOT NULL
+    </select>
+
+</mapper>
